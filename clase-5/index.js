@@ -1,28 +1,36 @@
-import { fileURLToPath } from 'url';
-import path from 'path';
-import fs from 'fs';
-
-// Obtener el directorio actual
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-console.log('Ruta absoluta:', __dirname);
-const filePath = path.join(__dirname, "data", "ejemplo.txt");
-console.log("Ruta alarchivo ejemplo.txt", filePath);
-// Leemos el archivo ejemplo.txt
-fs.readFile(filePath, 'utf8', (err, data) => {
-    if (err) {
-        console.error('Error al leer el archivo:', err);
-        return;
-    }
-    console.log('Contenido del archivo', data);
-});
+console.log("iniciando servidor")
 
 const args = process.argv.slice(2);
-// Ignoramos los dos primeros elementos con slice
-if (args[0] === 'saludar') {
-    console.log(`¡Hola, ${args[1] || 'mundo'}!`);
-} else if (args[0] === 'despedir') {
-    console.log(`¡Adiós, ${args[1] || 'mundo'}!`);
-} else {
-    console.log('Comando no reconocido. Usa "saludar" o "despedir".');
+
+switch(args[0]){
+    case "GET":
+        console.log("GET");
+        console.log("Toma un dato")
+        break;
+    case "POST":
+        console.log("POST");
+        if(args[1]){
+            console.log(`Recibimos ${args[1]} satisfactoriamente`)
+        }else{
+            console.log("Comando POST incompleto")
+        }
+        break;
+    case "PUT":
+        console.log("PUT");
+        if(args[1]){
+            console.log(`Editamos dato con id: ${args[1]} satisfactoriamente`)
+        }else{
+            console.log("Comando PUT incompleto, el id es necesario")
+        }
+        break;
+    case "DELETE":
+        console.log("DELETE");
+        if(args[1]){
+            console.log(`Eliminamos dato con id: ${args[1]} satisfactoriamente`)
+        }else{
+            console.log("Comando DELETE incompleto, el id es necesario")
+        }
+        break;
+    default:
+        console.log("Comando incompleto o invalido")
 }

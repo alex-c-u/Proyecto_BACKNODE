@@ -60,6 +60,7 @@ switch (args[0]) {
 
         }
         break;
+        
     case "DELETE":
         if (args[1].startsWith("products/") && args[1].length > 9) {
             const response = await eliminarProducto(args[1]);

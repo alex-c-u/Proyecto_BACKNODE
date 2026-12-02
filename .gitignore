@@ -2,3 +2,4 @@ node_modules
 .env
 atajos
 package-lock.json
+package.json
